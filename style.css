@@ -1,0 +1,805 @@
+    
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #121212;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        body::before {
+  content: "";
+
+  inset: -20%; /* Expanded to allow for movement/blur */
+  z-index: 1;
+  pointer-events: none;
+  
+  /* High-frequency fractal noise */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  
+  mix-blend-mode:multiply;
+  opacity: 0.6; /* Balanced visibility */
+  filter: contrast(180%) brightness(120%);
+}
+
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+           
+              background-image: 
+    radial-gradient(at 80% 10%, rgb(85, 0, 155) 0px, transparent 50%), 
+    radial-gradient(at 0% 0%, rgb(2, 0, 1) 0px, transparent 50%),  
+    radial-gradient(at 100% 100%, hsla(240,30%,20%,1) 0px, transparent 60%), 
+    radial-gradient(at 0% 100%, hsla(258,40%,60%,1) 0px, transparent 50%);
+    
+            opacity: 0.12;
+        }
+
+        .edit-btn {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #fff;
+            transition: all 0.3s;
+        }
+
+        .edit-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .edit-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 20px 60px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            margin: 0 auto 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 4em;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -2px;
+        }
+
+        .tagline {
+            font-size: 1.5em;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 32px;
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
+
+        .contact-chip {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 48px;
+            margin-bottom: 32px;
+               background-image: 
+    radial-gradient(at 80% 10%, rgb(85, 0, 155) 0px, transparent 50%), 
+    radial-gradient(at 0% 0%, rgb(2, 0, 1) 0px, transparent 50%),  
+    radial-gradient(at 100% 100%, hsla(240,30%,20%,1) 0px, transparent 60%), 
+    radial-gradient(at 0% 100%, hsla(258,40%,60%,1) 0px, transparent 50%);
+    
+        }
+        
+
+        h2 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 32px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+            
+        }
+.project-item::before {
+  content: "";
+  position: absolute;
+  inset: -20%; /* Expanded to allow for movement/blur */
+  z-index: 1;
+  pointer-events: none;
+  
+  /* High-frequency fractal noise */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  
+  mix-blend-mode: overlay;
+  opacity: 0.6; /* Balanced visibility */
+  filter: contrast(180%) brightness(120%);
+}
+  .project-item {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    padding: 32px;
+    
+    /* Rounded "Organic" corners like a water drop */
+    border-radius: 40px; 
+    
+    /* The Glass Base */
+    background: linear-gradient(
+        135deg, 
+        rgba(255, 255, 255, 0.205) 0%, 
+        rgba(255, 255, 255, 0.05) 100%
+    );
+    
+    /* High Blur + Saturation for the liquid look */
+    backdrop-filter: blur(15px) saturate(150%) contrast(110%);
+    -webkit-backdrop-filter: blur(15px) saturate(150%) contrast(110%);
+
+    /* The "Liquid Edge" - thicker on top to simulate light */
+    border: 1.5px solid rgba(255, 255, 255, 0.171);
+    border-top: 3px solid rgba(255, 255, 255, 0.158);
+    
+    /* Soft outer shadow + Inner highlight */
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.2),
+        inset 0 10px 20px rgba(255, 255, 255, 0.3),
+        inset 0 -5px 10px rgba(0, 0, 0, 0.1);
+
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+/* The Glossy Shine at the top */
+.project-item::after {
+    content: "";
+    position: absolute;
+    top: 5%;
+    left: 10%;
+    width: 80%;
+    height: 40%;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.116) 0%,
+        transparent 100%
+    );
+    border-radius: 20px 20px 100px 100px;
+    pointer-events: none;
+}
+
+.project-item:hover {
+    transform: scale(1.05);
+    /* Mimics the distortion increase when a lens moves */
+    backdrop-filter: blur(20px) saturate(200%);
+    border-color: rgba(255, 255, 255, 0.8);
+}
+        .project-item h3 {
+            font-size: 1.5em;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .project-role {
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 16px;
+        }
+
+        .project-link {
+            color: #a78bfa;
+            text-decoration: none;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            display: none;
+        }
+
+        .editing .delete-btn {
+            display: block;
+        }
+
+        .add-project {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            padding: 48px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: none;
+            text-align: center;
+            font-size: 1.2em;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .editing .add-project {
+            display: block;
+        }
+
+        .add-project:hover {
+            border-color: rgba(255, 255, 255, 0.4);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .skill-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 32px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .skill-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 18px;
+            margin: 6px;
+            border-radius: 10px;
+            font-size: 0.9em;
+        }
+
+        .education-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 32px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #a78bfa;
+        }
+
+        .year {
+            color: #a78bfa;
+            font-weight: 700;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 16px 48px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 24px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1a1a1a;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 14px;
+            color: #fff;
+            font-family: inherit;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .modal-btn.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+        }
+
+        .modal-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .notification {
+            position: fixed;
+            top: 90px;
+            right: 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            display: none;
+            z-index: 3000;
+        }
+
+        .notification.show {
+            display: block;
+        }
+
+        .editable[contenteditable="true"]:focus {
+            outline: 2px solid #a78bfa;
+            background: rgba(167, 139, 250, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+         .profile-pic{
+        margin-top: 0%;
+        width:100%;
+        border-radius: 50%;
+    }
+/* Tablet Landscape (1024px and below) */
+@media (max-width: 1024px) {
+    .container {
+        max-width: 100%;
+        padding: 32px 20px;
+    }
+
+    h1 {
+        font-size: 3.5em;
+    }
+
+    h2 {
+        font-size: 2.2em;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+
+    .project-item {
+        width: 100%;
+        height: auto;
+        min-height: 280px;
+    }
+
+    .section {
+        padding: 40px 32px;
+    }
+}
+
+/* Tablet Portrait (768px and below) */
+@media (max-width: 768px) {
+    header {
+        padding: 60px 20px 40px;
+    }
+
+    h1 {
+        font-size: 2.5em;
+        letter-spacing: -1px;
+    }
+
+    h2 {
+        font-size: 2em;
+        margin-bottom: 24px;
+    }
+
+    .tagline {
+        font-size: 1.2em;
+    }
+
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+        font-size: 40px;
+        margin-bottom: 24px;
+    }
+
+    .contact-grid {
+        display: flex;
+        gap: 12px;
+        margin-top: 24px;
+    }
+
+    .contact-chip {
+        padding: 3px 4px;
+        font-size: 0.7em;
+    }
+
+    .section {
+        padding: 32px 24px;
+        margin-bottom: 24px;
+        border-radius: 20px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .project-item {
+        padding: 24px;
+        border-radius: 24px;
+    }
+
+    .project-item h3 {
+        font-size: 1.3em;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .skill-box {
+        padding: 24px;
+    }
+
+    .skill-badge {
+        padding: 8px 14px;
+        font-size: 0.85em;
+        margin: 4px;
+    }
+
+    .education-card {
+        padding: 24px;
+        border-radius: 16px;
+    }
+
+    .education-card h3 {
+        font-size: 1.3em;
+    }
+
+    .cta-button {
+        padding: 14px 36px;
+        font-size: 1em;
+    }
+
+    .edit-btn {
+        top: 16px;
+        right: 16px;
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+
+    .modal-content {
+        padding: 32px 24px;
+        width: 95%;
+    }
+
+    .modal h3 {
+        font-size: 1.0em;
+    }
+
+    .notification {
+        top: 80px;
+        right: 16px;
+        padding: 12px 20px;
+        font-size: 0.9em;
+    }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+    .profile-pic{
+        margin-top: 250%;
+        border-radius: 20px;
+        width: 1000%;
+    }
+    .container {
+        padding: 24px 16px;
+    }
+
+    header {
+        padding: 5px 16px 32px;
+    }
+
+    h1 {
+        font-size: 1.5em;
+        letter-spacing: -0.5px;
+    }
+
+    h2 {
+        font-size: 1.6em;
+        margin-bottom: 20px;
+    }
+
+    .tagline {
+        font-size: 1em;
+        margin-bottom: 24px;
+    }
+
+    .profile-avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+
+    .contact-grid {
+        flex-direction: row;
+        gap: 10px;
+        align-items: stretch;
+    }
+
+    .contact-chip {
+        padding: 2px 3px;
+        font-size: 0.65em;
+        justify-content: center;
+    }
+
+    .section {
+        padding: 24px 16px;
+        margin-bottom: 20px;
+        border-radius: 16px;
+        font-size: .8em;
+    }
+
+    .project-item {
+        padding: 20px;
+        border-radius: 20px;
+        min-height: 100px;
+    }
+
+    .project-item h3 {
+        font-size: 1.2em;
+        margin-bottom: 6px;
+    }
+
+    .project-role {
+        font-size: 0.85em;
+        margin-bottom: 12px;
+    }
+
+    .project-link {
+        font-size: 0.85em;
+        margin-bottom: 12px;
+    }
+
+    .delete-btn {
+        padding: 5px 10px;
+        font-size: 11px;
+        top: 12px;
+        right: 12px;
+    }
+
+    .add-project {
+        padding: 32px 20px;
+        font-size: 1em;
+    }
+
+    .skill-box {
+        padding: 20px;
+    }
+
+    .skill-box h3 {
+        font-size: 1.1em;
+        margin-bottom: 16px;
+    }
+
+    .skill-badge {
+        padding: 7px 12px;
+        font-size: 0.8em;
+        margin: 3px;
+    }
+
+    .education-card {
+        padding: 20px;
+    }
+
+    .education-card h3 {
+        font-size: 1.2em;
+        margin-bottom: 8px;
+    }
+
+    .cta-button {
+        padding: 12px 32px;
+        font-size: 0.95em;
+        width: 100%;
+        text-align: center;
+    }
+
+    .edit-btn {
+        top: 12px;
+        right: 12px;
+        padding: 8px 16px;
+        font-size: 0.85em;
+    }
+
+    .modal-content {
+        padding: 24px 20px;
+        border-radius: 20px;
+    }
+
+    .modal h3 {
+        font-size: 1.3em;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .form-group label {
+        font-size: 0.9em;
+        margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        padding: 12px;
+        font-size: 0.9em;
+    }
+
+    .modal-btn {
+        padding: 12px;
+        font-size: 0.9em;
+    }
+
+    .notification {
+        top: 70px;
+        right: 12px;
+        left: 12px;
+        padding: 12px 16px;
+        font-size: 0.85em;
+        text-align: center;
+    }
+}
+
+/* Extra Small Mobile (360px and below) */
+@media (max-width: 360px) {
+    h1 {
+        font-size: 1.8em;
+    }
+
+    h2 {
+        font-size: 1.4em;
+    }
+
+    .tagline {
+        font-size: 0.9em;
+    }
+
+    .profile-avatar {
+        width: 70px;
+        height: 70px;
+        font-size: 28px;
+    }
+
+    .section {
+        padding: 20px 12px;
+    }
+
+    .project-item {
+        padding: 16px;
+    }
+
+    .skill-badge {
+        padding: 6px 10px;
+        font-size: 0.75em;
+    }
+}
+
+/* Landscape Mobile Phones */
+@media (max-height: 500px) and (orientation: landscape) {
+    header {
+        padding: 40px 20px 30px;
+    }
+
+    .profile-avatar {
+        width: 70px;
+        height: 70px;
+        font-size: 28px;
+        margin-bottom: 16px;
+    }
+
+    h1 {
+        font-size: 2em;
+        margin-bottom: 12px;
+    }
+
+    .tagline {
+        font-size: 1em;
+        margin-bottom: 20px;
+    }
+
+    .section {
+        padding: 24px;
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        font-size: 1.6em;
+        margin-bottom: 20px;
+    }
+}
