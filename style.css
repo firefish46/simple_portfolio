@@ -44,6 +44,7 @@
         }
 
         .edit-btn {
+            font-family: poppins;
             position: fixed;
             top: 24px;
             right: 24px;
@@ -90,14 +91,21 @@
             font-size: 48px;
             font-weight: 700;
         }
+h1 {
+    font-size: 4em;
+    font-weight: 800;
+    margin-bottom: 16px;
+    letter-spacing: -2px;
+    color: transparent;
+    
+   background-image: linear-gradient(94deg, #ff00d3, #ff00f8, #00b7ff, #00ffb7);
 
-        h1 {
-            font-size: 4em;
-            font-weight: 800;
-            margin-bottom: 16px;
-            letter-spacing: -2px;
-        }
-
+    
+    -webkit-background-clip: text;
+    background-clip: text;
+    
+   
+}
         .tagline {
             font-size: 1.5em;
             color: rgba(255, 255, 255, 0.7);
@@ -128,7 +136,7 @@
             padding: 48px;
             margin-bottom: 32px;
                background-image: 
-    radial-gradient(at 80% 10%, rgb(85, 0, 155) 0px, transparent 50%), 
+    radial-gradient(at 80% 10%, rgba(85, 0, 155, 0.144) 0px, transparent 50%), 
     radial-gradient(at 0% 0%, rgb(2, 0, 1) 0px, transparent 50%),  
     radial-gradient(at 100% 100%, hsla(240,30%,20%,1) 0px, transparent 60%), 
     radial-gradient(at 0% 100%, hsla(258,40%,60%,1) 0px, transparent 50%);
@@ -152,10 +160,10 @@
 .project-item::before {
   content: "";
   position: absolute;
-  inset: -20%; /* Expanded to allow for movement/blur */
+  inset: 2%; /* Expanded to allow for movement/blur */
   z-index: 1;
   pointer-events: none;
-  
+  border-radius: 30px;
   /* High-frequency fractal noise */
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   
@@ -165,8 +173,8 @@
 }
   .project-item {
     position: relative;
-    width: 300px;
     height: 300px;
+    width: fit-content;
     padding: 32px;
     
     /* Rounded "Organic" corners like a water drop */
@@ -213,6 +221,11 @@
     border-radius: 20px 20px 100px 100px;
     pointer-events: none;
 }
+a:link, a:visited, a:hover, a:active {
+    text-decoration: none;
+    color: inherit;
+
+}
 
 .project-item:hover {
     transform: scale(1.05);
@@ -222,13 +235,13 @@
 }
         .project-item h3 {
             font-size: 1.5em;
-            margin-bottom: 8px;
+            margin-bottom: 0px;
             font-weight: 700;
         }
 
         .project-role {
-            font-size: 0.9em;
-            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.7em;
+            color: rgba(74, 255, 155, 0.795);
             margin-bottom: 16px;
         }
 
@@ -237,20 +250,24 @@
             text-decoration: none;
             font-weight: 600;
             display: block;
-            margin-bottom: 16px;
+            margin-top: 16px;
+            position: absolute; 
+            bottom:4%;
+            right:7%;
         }
 
         .delete-btn {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            background: rgba(239, 68, 68, 0.2);
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            color: #ef4444;
-            padding: 6px 12px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 12px;
+           font-family: 'Poppins';
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgb(255 0 0 / 68%);
+    border: 1px solid rgb(239 68 68);
+    color: #ff9d9d;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
             display: none;
         }
 
@@ -427,6 +444,70 @@
         width:100%;
         border-radius: 50%;
     }
+
+    .project-tools {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.85rem;
+}
+
+.project-tools strong {
+    color: #00d4ff; /* Or your theme color */
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.project-tools span {
+    color: rgba(255,255,255,0.7);
+    font-style: italic;
+}
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto; /* Pushes tags to bottom of card */
+}
+
+.tag {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    padding: 1px 7px;
+    border-radius: 10px;
+    font-size: 0.6rem;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.2s;
+}
+
+.tag:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Container for the tags */
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.tag i {
+    font-size: 1rem; /* Adjust icon size */
+}
+
+/* Optional: This makes the icons use their official brand colors */
+.colored {
+    filter: drop-shadow(0 0 2px rgba(0,0,0,0.3));
+}
+/* Admin Styling */
+.delete-btn { display: none; }
+body.editing .delete-btn { display: block; }
+/* Hide Delete Buttons unless in Edit Mode *
 /* Tablet Landscape (1024px and below) */
 @media (max-width: 1024px) {
     .container {
@@ -572,9 +653,11 @@
 /* Mobile (480px and below) */
 @media (max-width: 480px) {
     .profile-pic{
-        margin-top: 250%;
+        position: fixed;
+        margin-top: 50%;
         border-radius: 20px;
-        width: 1000%;
+        width: 90%;
+        z-index: -4;
     }
     .container {
         padding: 24px 16px;
@@ -585,13 +668,13 @@
     }
 
     h1 {
-        font-size: 1.5em;
+        font-size: 1.2em;
         letter-spacing: -0.5px;
     }
 
     h2 {
         font-size: 1.6em;
-        margin-bottom: 20px;
+        margin-bottom: 0px;
     }
 
     .tagline {
@@ -603,6 +686,7 @@
         width: 80px;
         height: 80px;
         font-size: 32px;
+        background: none;
         margin-bottom: 20px;
     }
 
@@ -630,7 +714,12 @@
         border-radius: 20px;
         min-height: 100px;
     }
-
+    .project-item::before {
+        inset: 0%; /* Expanded to allow for movement/blur */
+        border-radius: inherit;
+        opacity: .2;
+        
+    }
     .project-item h3 {
         font-size: 1.2em;
         margin-bottom: 6px;
@@ -643,7 +732,8 @@
 
     .project-link {
         font-size: 0.85em;
-        margin-bottom: 12px;
+        margin-bottom: 2px;
+        right: 4%;
     }
 
     .delete-btn {
@@ -690,9 +780,10 @@
     }
 
     .edit-btn {
+        
         top: 12px;
         right: 12px;
-        padding: 8px 16px;
+        padding: 4px 12px;
         font-size: 0.85em;
     }
 
@@ -801,5 +892,28 @@
     h2 {
         font-size: 1.6em;
         margin-bottom: 20px;
+    }
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes coloring {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;        
     }
 }
